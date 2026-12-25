@@ -1,0 +1,56 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HoopLearn</title><link rel="icon" href="logo.png"><style>
+:root{--bg:#eef3f2;--card:#fff;--tx:#12312f;--court:#0f5c57;--ball:#e8661b;--line:#c9d8d6}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 "Trebuchet MS",Verdana,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:var(--court);color:#fff;padding:32px 16px;border-bottom:6px solid var(--ball)}
+.w{max-width:860px;margin:auto}.brand{display:flex;gap:16px;align-items:center}.brand img{width:96px;height:96px;background:#fff;border-radius:50%;padding:4px;flex:none}h1{font-size:2.2rem;margin:0}
+nav{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:2;padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+button{font:inherit;border:2px solid var(--court);background:var(--card);color:var(--tx);border-radius:20px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--court);color:#fff}
+main{padding:16px}section{display:none}section.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+video{width:100%;border-radius:8px;background:#000}.sub{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.ok{color:#0a7a3c;font-weight:bold}.no{color:#b3261e;font-weight:bold}.opt{display:block;width:100%;text-align:left;margin:5px 0;border-radius:8px}
+textarea{width:100%;font:inherit;padding:8px}label{display:block}
+</style></head><body>
+<header><div class="w brand"><img src="logo.png" alt="Logo HoopLearn"><div><h1>HoopLearn</h1><p>Belajar dribbling, passing, shooting, dan lay-up, di mana saja.</p></div></div></header>
+<nav id="nav"></nav>
+<main class="w">
+<section id="Beranda"><div class="box"><h2>Tujuan pembelajaran</h2><p>Untuk siswa SMP. Setelah memakai website ini, kamu mampu:</p><ol>
+<li>Melakukan dribble rendah 20 pantulan berturut-turut dengan tiap tangan tanpa bola lepas.</li>
+<li>Melakukan minimal 7 dari 10 chest pass tepat ke dada teman atau sasaran dinding.</li>
+<li>Menyebutkan dan memperagakan 4 unsur BEEF secara berurutan.</li>
+<li>Menjawab minimal 6 dari 8 soal kuis dengan benar.</li></ol></div>
+<div class="box"><h2>Cara memakai</h2><p>Mulai dari Pemanasan, buka Teknik, tonton video, lakukan latihan dari yang mudah, lalu kerjakan Kuis dan Refleksi.</p></div></section>
+<section id="Pemanasan"><div class="box"><h2>Sebelum latihan</h2><ul><li>Pastikan lantai kering dan bebas benda, pakai sepatu olahraga, siapkan air minum.</li><li>Beri jarak antarpemain.</li><li>Berhenti dan lapor guru jika sakit, pusing, atau sesak.</li></ul></div>
+<div class="box"><h2>Pemanasan 8–10 menit</h2><p>Jogging 3 menit; putar leher, bahu, pergelangan tangan dan kaki; angkat lutut, tendang pantat, geser samping.</p><h2>Pendinginan 5 menit</h2><p>Jalan santai, lalu regangkan betis, paha, bahu, dan lengan, tiap gerakan 15–20 detik.</p></div>
+<div class="box"><h2>Sesuaikan dengan kemampuan</h2><p>Pemula: bola lebih kecil, jarak lebih dekat, ring lebih rendah, gerak lambat. Sudah lancar: tambah jarak, kecepatan, atau penjaga. Semua teman mendapat giliran yang sama.</p></div></section>
+<section id="Teknik"><div class="sub" id="tabs"></div><div id="tek"></div><div class="box"><a href="https://www.youtube.com/@yopimeirijal" target="_blank" rel="noopener">Tonton video lainnya di YouTube Yopi Meirizal</a> (perlu internet).</div></section>
+<section id="Kuis"><div id="quiz"></div><div class="box"><b id="skor"></b> <button onclick="kuis()">Ulangi kuis</button></div></section>
+<section id="Refleksi"><div class="box"><h2>Daftar cek gerak</h2><div id="cek"></div><h2>Refleksi</h2><div id="ref"></div><p>Jawaban tersimpan di perangkat ini saja.</p></div></section>
+<section id="Sumber"><div class="box"><h2>Sumber dan kredit</h2><ul>
+<li>Modul Pembelajaran Bola Basket (2026), Yopi M. Rijal dkk., STKIP Pasundan.</li>
+<li>Meirizal, Y. Terampil Bermain Basket.</li>
+<li>Barth &amp; Boesing. Belajar Bola Basket (alih bahasa Learning Basketball), Meyer &amp; Meyer Sport.</li>
+<li>Video dribbling dan passing: kanal YouTube Yopi Meirizal (<a href="https://www.youtube.com/@yopimeirijal" target="_blank" rel="noopener">youtube.com/@yopimeirijal</a>), digunakan dengan izin pemilik.</li><li>Video shooting dan lay-up: Basketball Learning Center, digunakan dengan izin pemilik.</li></ul>
+<p>Website dibuat dengan bantuan AI (Claude) untuk penyusunan teks dan kode.</p></div></section>
+</main><script>
+const $=id=>document.getElementById(id),el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+const pages=['Beranda','Pemanasan','Teknik','Kuis','Refleksi','Sumber'];
+function pick(box,list,fn){list.forEach((n,i)=>{const b=el(`<button>${n}</button>`);b.onclick=()=>{[...box.children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(n)};box.append(b);if(!i)b.click()})}
+pick($('nav'),pages,p=>{document.querySelectorAll('video').forEach(v=>v.pause());pages.forEach(x=>$(x).classList.toggle('on',x===p))});
+const T={
+Dribbling:{s:['Kaki selebar bahu, lutut ditekuk, badan sedikit condong.','Dorong bola dengan ujung jari.','Pandangan ke depan, tangan lain melindungi bola.'],l:['Mudah: shadow dribble 3×20 tiap tangan.','Sedang: dribble sambil berjalan lurus.','Sulit: zig-zag melewati rintangan.'],k:[['Memukul bola dengan telapak','Sentuh dengan ujung jari'],['Terus melihat bola','Angkat kepala, lihat ke depan']],v:{'Shadow kanan':'dribble-kanan','Shadow kiri':'dribble-kiri','Dribble bawah':'dribble-bawah'}},
+Passing:{s:['Kaki seimbang, mata ke sasaran.','Chest pass: dorong dari dada, sentakkan pergelangan.','Bounce pass: pantulkan agar diterima sekitar pinggang.','Overhead pass: lempar dengan dua tangan dari atas kepala.'],l:['Mudah: gerak tanpa bola dan ke dinding.','Sedang: berpasangan.','Sulit: segitiga, melingkar, sambil bergerak.'],k:[['Tanpa sentakan pergelangan','Akhiri dengan jari mengarah ke sasaran'],['Titik pantul terlalu dekat pengumpan','Pantulkan lebih dekat ke penerima'],['Tidak melihat sasaran','Tatap penerima sebelum mengoper']],v:{'Tanpa bola':'tanpa-bola','Chest: dinding':'chest-dinding','Chest: berpasangan':'chest-pasangan','Chest: segitiga':'chest-segitiga','Bounce: dinding':'bounce-dinding','Bounce: berpasangan':'bounce-pasangan','Bounce: segitiga':'bounce-segitiga','Bounce: lari menyamping':'bounce-menyamping','Overhead: dinding':'overhead-dinding','Overhead: berpasangan':'overhead-pasangan','Overhead: jarak jauh':'overhead-jauh','Passing melingkar':'melingkar'}},
+Shooting:{s:['Balance: kaki seimbang, lutut ditekuk.','Eyes: mata fokus ke ring.','Elbow: siku tegak di bawah bola.','Follow through: luruskan lengan, lecutkan pergelangan.'],l:['Mudah: shadow shooting 3×10.','Sedang: menembak ke dinding atau berpasangan.','Sulit: ke ring dari jarak dekat, lalu dijauhkan.'],k:[['Siku melebar','Arahkan siku ke ring'],['Tidak ada follow through','Tahan posisi tangan sampai bola turun'],['Badan goyah','Mulai dari kuda-kuda yang stabil'],['Kedua tangan mengapit bola','Tangan penembak menopang dari bawah, tangan lain hanya menahan di samping']],v:{'Video shooting':'shooting'}},
+'Lay-up':{s:['Tangan kanan: tangkap bola → langkah kanan → langkah kiri → lompat → lepas dengan tangan kanan.','Tangan kiri: tangkap bola → langkah kiri → langkah kanan → lompat → lepas dengan tangan kiri.','Angkat lutut di sisi tangan penembak, arahkan bola ke kotak papan pantul.'],l:['Mudah: dua langkah tanpa bola.','Sedang: mulai dari memegang bola, tanpa dribble.','Sulit: dribble lalu lay-up.'],k:[['Lebih dari dua langkah (traveling)','Hitung “satu, dua, lompat”'],['Kaki tumpuan terbalik','Latih urutan langkah pelan-pelan'],['Bola terlalu keras ke papan','Lepas dengan sentuhan lembut'],['Pendaratan tidak seimbang','Mendarat dengan lutut ditekuk']],v:{'Video lay-up tangan kanan':'layup'}}};
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+pick($('tabs'),Object.keys(T),n=>{const t=T[n];$('tek').innerHTML=`<div class="box"><h2>${n}</h2>${t.v?'<video id="vid" controls playsinline preload="metadata"></video><div class="sub" id="vl"></div>':'<p><i>Video belum tersedia. Ikuti urutan gerak di bawah.</i></p>'}<h3>Cara melakukan</h3><ol>${li(t.s)}</ol><h3>Langkah latihan</h3><ul>${li(t.l)}</ul><h3>Kesalahan umum (ketuk untuk melihat perbaikan)</h3>${t.k.map(k=>`<details><summary>${k[0]}</summary><p>${k[1]}.</p></details>`).join('')}</div>`;
+if(t.v)pick($('vl'),Object.keys(t.v),k=>$('vid').src=`video/${t.v[k]}.mp4`)});
+const Q=[['Dribble sebaiknya dikendalikan dengan…',['Telapak tangan','Ujung jari','Kepalan'],1],['Saat dijaga ketat, dribble dibuat…',['Rendah','Tinggi','Di depan lawan'],0],['Lawan di antara kamu dan teman, tangannya terangkat tinggi. Operan yang cocok?',['Chest pass','Overhead pass','Bounce pass'],2],['Chest pass dimulai dari…',['Depan dada','Belakang kepala','Lutut'],0],['Huruf E kedua pada BEEF berarti…',['Energy','Elbow','End'],1],['Setelah melepas tembakan, tangan…',['Ditarik cepat','Lurus mengikuti arah bola','Disilangkan'],1],['Urutan langkah lay-up kanan?',['Kiri lalu kanan','Kanan lalu kiri','Kanan lalu kanan'],1],['Berhenti dribble, lalu dribble lagi disebut…',['Traveling','Double dribble','Foul'],1]];
+function kuis(){let b=0,n=0;$('quiz').innerHTML='';$('skor').textContent='Skor: 0 dari '+Q.length;Q.forEach(([q,o,a],i)=>{const d=el(`<div class="box"><p>${i+1}. ${q}</p><p></p></div>`),f=d.lastChild;o.forEach((x,j)=>{const c=el(`<button class="opt">${x}</button>`);c.onclick=()=>{d.querySelectorAll('button').forEach(y=>y.disabled=true);n++;if(j===a)b++;f.className=j===a?'ok':'no';f.textContent=j===a?'Benar!':'Belum tepat. Jawaban: '+o[a];$('skor').textContent=`Skor: ${b} dari ${Q.length}`+(n===Q.length?(b>=6?' — tujuan kuis tercapai.':' — pelajari lagi, lalu ulangi.'):'')};d.insertBefore(c,f)});$('quiz').append(d)})}
+kuis();
+const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+['Dribble rendah dengan pandangan ke depan','Chest pass tepat ke sasaran','Siku tegak dan follow through saat shooting','Dua langkah lay-up benar'].forEach((t,i)=>{const l=el(`<label><input type="checkbox"> ${t}</label>`),c=l.firstChild;c.checked=get('c'+i)==='1';c.onchange=()=>set('c'+i,c.checked?'1':'');$('cek').append(l)});
+['Teknik apa yang paling kamu kuasai?','Kesalahan apa yang masih sering terjadi?','Apa rencana latihanmu berikutnya?'].forEach((t,i)=>{const l=el(`<label>${t}<textarea rows="2"></textarea></label>`),a=l.querySelector('textarea');a.value=get('r'+i);a.oninput=()=>set('r'+i,a.value);$('ref').append(l)});
+</script></body></html>
